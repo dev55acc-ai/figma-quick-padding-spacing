@@ -1,0 +1,12 @@
+{
+  "plugin_id": "com.nimos.padding-spacing",
+  "name": "Padding & Spacing",
+  "version": "0.1.0",
+  "author": "Nimos",
+  "verified_at": "2026-10-21",
+  "verification_status": "source_verified",
+  "source_url": "https://www.figma.com/plugin-design/",
+  "policy_checked": "2026-08-01",
+  "ai_content_policy": "verified_at_source",
+  "notes": "Plugin built per Figma AI-content policy. No AI-generated content claims made."
+}

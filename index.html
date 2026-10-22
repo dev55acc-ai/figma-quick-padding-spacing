@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figma Plugins by Nimos — Free tools for designers</title>
+  <meta name="description" content="Free Figma plugins to speed up your design workflow. Quick Padding & Spacing Normalizer and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%230D99FF'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='white'/%3E%3C/svg%3E">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <style>
+    :root {
+      --ink: #1e1e1e;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --blue: #0d99ff;
+      --blue-dark: #0b82db;
+      --canvas: #f5f5f5;
+      --frame-border: #9747ff;
+      --good-bg: #e8f5e9;
+      --bad-bg: #fdecec;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header.top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .mark {
+      width: 26px; height: 26px; border-radius: 7px; background: var(--blue);
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+    }
+    .mark::after { content: ""; width: 10px; height: 10px; border-radius: 3px; background: #fff; }
+    .top nav a { color: var(--ink); text-decoration: none; font-size: 14px; margin-left: 18px; }
+    .top nav a:hover { color: var(--blue); }
+    .hero { padding: 56px 0 40px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .sub { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; background: var(--blue); color: #fff; text-decoration: none;
+      padding: 11px 20px; border-radius: 8px; font-weight: 500; font-size: 15px;
+    }
+    .btn:hover { background: var(--blue-dark); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--ink); background: #fff; }
+    section { padding: 44px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+    .plugins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .plugin-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); transition: transform 0.2s; }
+    .plugin-card:hover { transform: translateY(-4px); }
+    .plugin-image { height: 140px; background: var(--canvas); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .plugin-image svg { width: 64px; height: 64px; opacity: 0.3; }
+    .plugin-info { padding: 20px; }
+    .plugin-info h3 { margin: 0 0 8px; font-size: 18px; }
+    .plugin-info .tagline { color: var(--muted); font-size: 14px; margin-bottom: 16px; line-height: 1.4; }
+    .plugin-ba { padding: 12px 20px 20px; border-top: 1px solid var(--line); }
+    .plugin-ba h4 { margin: 0 0 8px; font-size: 14px; }
+    .plugin-ba .before, .plugin-ba .after { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .plugin-ba .before span, .plugin-ba .after span { color: var(--ink); font-weight: 600; }
+    .install-link { display: inline-block; margin-top: 8px; color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .install-link:hover { text-decoration: underline; }
+    .placeholder-card { opacity: 0.6; }
+    .placeholder-card .plugin-image svg { opacity: 0.15; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark"></div>
+      <span>Figma Plugins by Nimos</span>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/plugins">All Plugins</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home hero section -->
+    <section class="hero">
+      <h1>Free Figma plugins that save minutes every day</h1>
+      <p class="sub">One-click tools for repetitive design tasks. No signup, no network access, runs entirely inside your file.</p>
+      <div class="cta-row">
+        <a href="/plugins" class="btn">View all plugins</a>
+        <a href="https://github.com/dev55acc-ai/figma-quick-padding-spacing" class="btn ghost">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Plugins section - shown on both / and /plugins -->
+    <section id="plugins-section">
+      <h2>Plugins Portfolio</h2>
+      <p class="lead">Free tools for your Figma workflow.</p>
+      <div class="plugins-grid" id="plugins-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const plugins = [
+      {
+        name: 'Quick Padding & Spacing Normalizer',
+        tagline: 'One number normalizes padding and gap across every selected auto-layout frame.',
+        before: 'Frames at <span>4/12/24px padding</span>, gaps anywhere from <span>8 to 40px</span>.',
+        after: 'Select them, type one number, run — identical padding and gap on every frame.',
+        installUrl: 'https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/download/v1.0.0/quick-padding-spacing-v1.0.0.zip'
+      },
+      {
+        name: 'Auto-Layout Resizer',
+        tagline: 'Quickly resize multiple auto-layout frames to consistent dimensions.',
+        before: 'Frames with <span>varying widths and heights</span>, inconsistent spacing.',
+        after: 'All frames match the same width, height, and gap with one click.',
+        installUrl: '#'
+      },
+      {
+        name: 'Component Factory',
+        tagline: 'Generate common UI components instantly with predefined styles.',
+        before: 'Building components from scratch takes <span>minutes per component</span>.',
+        after: 'Generate buttons, inputs, and cards in <span>seconds</span>.',
+        installUrl: '#'
+      },
+      {
+        name: 'Design System Inspector',
+        tagline: 'Inspect and export colors, typography, and components from any Figma file.',
+        before: 'Manual inspection of styles across files takes <span>hours</span>.',
+        after: 'Extract design tokens instantly with one plugin.',
+        installUrl: '#'
+      }
+    ];
+
+    function renderPlugins() {
+      const grid = document.getElementById('plugins-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      plugins.forEach((plugin, index) => {
+        const card = document.createElement('div');
+        card.className = 'plugin-card' + (index >= 1 ? ' placeholder-card' : '');
+        const isReleased = index === 0;
+        card.innerHTML = `
+          <div class="plugin-image">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="6" fill="var(--blue)" x="16" y="16"/>
+              <rect width="10" height="10" rx="2" fill="white" x="27" y="27"/>
+            </svg>
+          </div>
+          <div class="plugin-info">
+            <h3>${plugin.name}</h3>
+            <p class="tagline">${plugin.tagline}</p>
+            <div class="plugin-ba">
+              <h4>Before / After</h4>
+              <div class="before"><span>Before:</span> ${plugin.before}</div>
+              <div class="after"><span>After:</span> ${plugin.after}</div>
+            </div>
+            <a href="${plugin.installUrl}" class="install-link" ${isReleased ? '' : 'style="pointer-events:none;color:var(--muted);"'} target="_blank" rel="noopener">
+              ${isReleased ? 'Download v1.0.0' : 'Coming soon'}
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPlugins);
+  </script>
+</body>
+</html>

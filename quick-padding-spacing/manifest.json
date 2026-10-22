@@ -1,0 +1,17 @@
+{
+  "name": "Padding & Spacing",
+  "id": "com.nimos.padding-spacing",
+  "version": "0.1.0",
+  "api": "1.0.0",
+  "main.html": "index.html",
+  "main.js": "main.js",
+  "icon": "icon.svg",
+  "color": "#FF6B6B",
+  "shortDescription": "Quickly apply consistent padding and spacing to selection",
+  "longDescription": "A Figma plugin that helps designers apply uniform padding and spacing to selected frames and components, saving minutes of manual work each day.",
+  "author": "Nimos",
+  "settingsHTML": "settings.html",
+  "settings.js": "settings.js",
+  "keywords": ["padding", "spacing", "layout", "design"],
+  "category": "Design"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Padding & Spacing",
+  "description": "Apply consistent padding and spacing to selected frames and components. Saves minutes of manual work every day.",
+  "id": "com.nimos.padding-spacing",
+  "version": "0.1.0",
+  "author": "Nimos",
+  "rating": 0,
+  "reviewers": [],
+  "downloads": 0,
+  "price": 0,
+  "isPaid": false,
+  "categories": ["Design"],
+  "tags": ["padding", "spacing", "layout", "design"],
+  "releaseNotes": "Initial release. Provides quick padding and spacing tools for Figma designers.",
+  "visibility": "public"
+}
