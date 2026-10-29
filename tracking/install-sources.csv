@@ -1,3 +1,6 @@
-source,url,verified_at,status
-figma-community,https://www.figma.com/community/plugin/com.nimos.padding-spacing,2026-10-21,verified
-figma-policy,https://www.figma.com/developer/policy,2026-08-01,verified
+source,date_submitted,status,install_url,notes
+figma-community,2026-10-21,submitted-pending-review,https://www.figma.com/community/plugin/com.nimos.padding-spacing,Free plugin; paid distribution closed to new creators
+figma-resources,2026-10-21,researched,https://www.figma.com/resources/,Directory listing target
+figma-crush,2026-10-21,researched,https://figmacrush.com/,Plugin directory target
+design-tools-weekly,2026-10-21,researched,https://www.designtoolsweekly.com/,Newsletter/directory target
+github-releases,2026-10-22,verified,https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/download/v1.0.0/quick-padding-spacing-v1.0.0.zip,Direct download bundle
