@@ -1,0 +1,15 @@
+{
+  "plugin_id": "com.nimos.padding-spacing",
+  "name": "Padding & Spacing",
+  "version": "1.0.0",
+  "author": "Nimos",
+  "verified_at": "2026-11-14",
+  "verification_status": "source_verified",
+  "source_url": "https://help.figma.com/hc/en-us/articles/360039958914",
+  "policy_checked": "2026-11-14",
+  "ai_content_policy": "compliant_deterministic_no_ai",
+  "bundle": "download/quick-padding-spacing-v1.0.0.zip",
+  "bundle_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+  "tests": "tests/plugin.test.cjs (node --test) 12 passing",
+  "notes": "Plugin is deterministic (no AI, no network access). Behaviour verified by unit tests against a mocked Figma node. Community listing not yet live: https://www.figma.com/community/plugin/com.nimos.padding-spacing returns 404 (verified 2026-11-14). Marketing site https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app returns 404 (verified 2026-11-14); deployment is not connected in this workspace."
+}
