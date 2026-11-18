@@ -1,0 +1,19 @@
+{
+  "name": "Padding & Spacing",
+  "description": "Select any number of auto-layout frames, components, or instances, enter one padding value and one gap, and normalize all of them in a single click. Sets paddingLeft/Right/Top/Bottom and itemSpacing. Non-auto-layout frames are reported and left untouched.",
+  "id": "com.nimos.padding-spacing",
+  "version": "1.0.0",
+  "author": "Nimos",
+  "rating": 0,
+  "reviewers": [],
+  "downloads": 0,
+  "price": 0,
+  "isPaid": false,
+  "categories": ["Design"],
+  "tags": ["padding", "spacing", "auto-layout", "layout", "design-system"],
+  "releaseNotes": "1.0.0: real auto-layout normalizer. Sets all four paddings and itemSpacing on selected auto-layout frames, components, and instances; leaves gap unchanged when the gap field is blank; reports skipped non-auto-layout nodes. No network access, no AI.",
+  "visibility": "public",
+  "distribution": "free",
+  "bundle": "download/quick-padding-spacing-v1.0.0.zip",
+  "bundle_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486"
+}
