@@ -36,6 +36,15 @@
     "node scripts/site-check.mjs": { "exit": 0, "failures": [], "links_checked": 6 },
     "node scripts/plugin-check.mjs": { "exit": 0, "failures": [], "network": ["none"] }
   },
+  "clean_tree_gates": {
+    "method": "git archive HEAD extracted to a fresh directory, then all three gates rerun",
+    "commit": "f4f51b8",
+    "site_check_failures": [],
+    "plugin_check_failures": [],
+    "tests": "19 pass / 0 fail",
+    "bundle_present": true,
+    "result": "PASS"
+  },
   "local_http_200": [
     { "path": "/", "status": 200, "bytes": 11796 },
     { "path": "/plugins/", "status": 200, "bytes": 9772 },
