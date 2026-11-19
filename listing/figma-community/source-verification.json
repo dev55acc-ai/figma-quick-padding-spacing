@@ -1,12 +1,29 @@
 {
   "plugin_id": "com.nimos.padding-spacing",
   "name": "Padding & Spacing",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": "Nimos",
-  "verified_at": "2026-10-21",
+  "verified_at": "2026-11-18",
   "verification_status": "source_verified",
-  "source_url": "https://www.figma.com/plugin-design/",
-  "policy_checked": "2026-08-01",
-  "ai_content_policy": "verified_at_source",
-  "notes": "Plugin built per Figma AI-content policy. No AI-generated content claims made."
+  "source_url": "https://help.figma.com/hc/en-us/articles/360039958914",
+  "policy_checked": "2026-11-18",
+  "ai_content_policy": "compliant_deterministic_no_ai",
+  "policy_evidence": {
+    "plugin_review_guidelines": "https://help.figma.com/hc/en-us/articles/360039958914 (HTTP 200, AI functionality section read: general-purpose AI chat/BYOK and MCP exposure are disallowed; deterministic plugins are not)",
+    "selling_resources": "https://help.figma.com/hc/en-us/articles/12067637274519 (HTTP 200, 2026-11-18: 'We are not approving new creators to sell paid files on Community at this time.' Plugins may be sold one-time or subscription, min $2, Canada supported, flat 15% fee. The blanket 'paid distribution is closed' claim is FALSE for plugins.)",
+    "community_guidelines": "https://help.figma.com/hc/en-us/articles/360038510573 (HTTP 200, 2026-11-18)"
+  },
+  "bundle": "download/quick-padding-spacing-v1.0.0.zip",
+  "bundle_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+  "tests": "node --test tests/*.cjs: 19 tests, 19 pass, 0 fail (2026-11-18)",
+  "public_release": {
+    "repo": "https://github.com/dev55acc-ai/figma-quick-padding-spacing",
+    "pull_request": "https://github.com/dev55acc-ai/figma-quick-padding-spacing/pull/1",
+    "release_page": "https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/tag/v1.0.0",
+    "download_url": "https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/download/v1.0.0/quick-padding-spacing-v1.0.0.zip",
+    "anonymous_http_status": 200,
+    "downloaded_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+    "verified_at": "2026-11-18"
+  },
+  "notes": "Marketing site https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app returns 404 (re-verified 2026-11-18); do not send traffic there. Figma Community listing not submitted and still requires a Figma account. The direct-download distribution surface is now live via the public GitHub release above."
 }

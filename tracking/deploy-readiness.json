@@ -1,0 +1,59 @@
+{
+  "schema": "figma-plugins/deploy-readiness/v1",
+  "generated_at": "2026-11-19T03:02:51Z",
+  "branch": "engineer/fix-plugin-manifest",
+  "goal": "Repo state that a redeploy can serve HTTP 200 for /, /plugins and the plugin download bundle.",
+  "tasks": ["e4122127", "0fe873d2"],
+  "before": [
+    "download/quick-padding-spacing-v1.0.0.zip was untracked: a git-based deploy would not serve the CTA target",
+    "vercel.json rewrote /plugins to /index.html, so no plugin portfolio page could ever render",
+    "scripts/site-check.mjs failed on a false positive for the guarded, ID-less analytics loader"
+  ],
+  "after": [
+    "download/quick-padding-spacing-v1.0.0.zip is git-tracked and its sha256 matches listing.json",
+    "plugins/index.html is a real portfolio page; /plugins rewrites to it instead of the landing page",
+    "index.html links to /plugins/ from the top nav and remains the full free-plugin landing page",
+    "site-check now verifies the analytics loader is guarded with a null default id instead of banning the domain string"
+  ],
+  "files_produced": [
+    "plugins/index.html",
+    "vercel.json",
+    "index.html",
+    "scripts/site-check.mjs",
+    "download/quick-padding-spacing-v1.0.0.zip (git-tracked)",
+    "tracking/deploy-readiness.json"
+  ],
+  "bundle": {
+    "path": "download/quick-padding-spacing-v1.0.0.zip",
+    "bytes": 5035,
+    "sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+    "expected_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+    "members": ["manifest.json", "main.js", "index.html", "style.css", "icon.svg"],
+    "zipfile_testzip": null
+  },
+  "gates": {
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": { "exit": 0, "tests": 19, "pass": 19, "fail": 0 },
+    "node scripts/site-check.mjs": { "exit": 0, "failures": [], "links_checked": 6 },
+    "node scripts/plugin-check.mjs": { "exit": 0, "failures": [], "network": ["none"] }
+  },
+  "local_http_200": [
+    { "path": "/", "status": 200, "bytes": 11796 },
+    { "path": "/plugins/", "status": 200, "bytes": 9772 },
+    { "path": "/plugins/index.html", "status": 200, "bytes": 9772 },
+    { "path": "/download/quick-padding-spacing-v1.0.0.zip", "status": 200, "bytes": 5035 }
+  ],
+  "live_url": {
+    "url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "status": 404,
+    "checked_at": "2026-11-19T03:01Z",
+    "tool": "curl -s -o /dev/null -w '%{http_code}' -L <url>",
+    "blocker_owner": "manager/Ben",
+    "blocker": "Vercel redeploy of this repaired branch is the only remaining human gate; no deploy command was run by this agent"
+  },
+  "funnel": {
+    "mrr_target": 700,
+    "earned_this_month": 0,
+    "traffic_sent": 0,
+    "note": "No traffic sent while the live URL answers 404."
+  }
+}

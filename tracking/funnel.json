@@ -1,0 +1,50 @@
+{
+  "schema": "nimos-funnel/v1",
+  "business": "figma-plugins",
+  "plugin_id": "com.nimos.padding-spacing",
+  "created": "2026-11-19",
+  "landing_page": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+  "landing_page_status": "HTTP 404 on 2026-11-19 (curl -o /dev/null -w '%{http_code}'). Artifacts are built ahead of redeploy; do not send traffic until the URL answers 200.",
+  "ga4": {
+    "measurement_id": null,
+    "status": "not_provisioned",
+    "note": "No GA4 property exists. measurement_id is intentionally null — no fabricated ID and no live analytics are claimed. The guarded loader in index.html activates only when a real G-XXXXXXXXXX ID is set here and in the page config."
+  },
+  "events": {
+    "landing_view": "Fired once on landing page load. Params: page.",
+    "go_click": "Fired on click of any element carrying a data-go attribute. Params: go_slug, destination.",
+    "download_click": "Plugin download intent on the hero CTA and footer link. Params: go_slug, destination.",
+    "install_docs_click": "Click of the 'How to install' CTA. Params: go_slug, destination."
+  },
+  "events_list": [
+    "landing_view",
+    "go_click",
+    "download_click",
+    "install_docs_click"
+  ],
+  "go_links": [
+    {
+      "data_go": "figma-padding-spacing-download",
+      "destination": "/download/quick-padding-spacing-v1.0.0.zip",
+      "event": "download_click",
+      "elements": ["hero CTA", "footer link"]
+    },
+    {
+      "data_go": "figma-padding-spacing-how-to-install",
+      "destination": "#how",
+      "event": "install_docs_click",
+      "elements": ["hero ghost CTA"]
+    }
+  ],
+  "funnel_steps": [
+    { "step": 1, "event": "landing_view", "label": "Landing page view" },
+    { "step": 2, "event": "go_click", "label": "Tracked link click" },
+    { "step": 3, "event": "download_click", "label": "Plugin download intent" }
+  ],
+  "submissions": [],
+  "integrity": {
+    "fabrication": "none",
+    "submissions_made": 0,
+    "notes": "Tracking hook and event helper only. No GA4 measurement ID invented, no accounts created, no listings submitted."
+  }
+}

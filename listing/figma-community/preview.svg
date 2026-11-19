@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Padding &amp; Spacing plugin: before and after in the Figma canvas</title>
+  <desc id="desc">Before: selected auto-layout frames with inconsistent padding and gaps. After: one click normalizes all selected frames to 16px padding and 12px gap.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f3f2ef; }
+      .panel { fill: #ffffff; stroke: #e3e1dc; stroke-width: 2; }
+      .panel-title { font: 600 28px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e1e1e; }
+      .panel-sub { font: 400 20px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #6b6b6b; }
+      .label-bad { font: 700 22px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #b42318; }
+      .label-good { font: 700 22px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1a7f37; }
+      .frame { fill: #ffffff; stroke: #9747ff; stroke-width: 3; }
+      .frame-name { font: 500 16px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #9747ff; }
+      .item-a { fill: #ffd6d6; }
+      .item-b { fill: #d6e8ff; }
+      .item-c { fill: #dff5e3; }
+      .meta { font: 500 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #444444; }
+      .meta-dim { font: 400 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7a7a7a; }
+      .arrow { stroke: #1e1e1e; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-head { fill: #1e1e1e; stroke: none; }
+      .chip { fill: #1e1e1e; }
+      .chip-text { font: 600 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #ffffff; }
+    </style>
+    <pattern id="dotgrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#d8d5cf" />
+    </pattern>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="900"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#dotgrid)" opacity="0.7"/>
+
+  <!-- Header -->
+  <text x="80" y="78" class="panel-title">Padding &amp; Spacing — normalize selected auto-layout frames</text>
+  <text x="80" y="112" class="panel-sub">Before/after in the canvas: one padding value and one gap applied to every selected frame in a single click.</text>
+
+  <!-- Before panel -->
+  <rect class="panel" x="60" y="150" rx="18" ry="18" width="690" height="670"/>
+  <text x="100" y="205" class="label-bad">Before</text>
+  <text x="100" y="236" class="meta-dim">Mixed padding and item spacing across selected frames</text>
+
+  <!-- Before frame 1: padding 8, gap 6 -->
+  <text x="100" y="282" class="frame-name">Card / A (auto layout)</text>
+  <rect class="frame" x="100" y="296" rx="8" width="170" height="214"/>
+  <!-- padding 8, items 154x54, gap 6 -->
+  <rect class="item-a" x="108" y="304" rx="6" width="154" height="54"/>
+  <rect class="item-b" x="108" y="364" rx="6" width="154" height="54"/>
+  <rect class="item-c" x="108" y="424" rx="6" width="154" height="54"/>
+  <text x="100" y="540" class="meta">padding: 8px</text>
+  <text x="100" y="564" class="meta-dim">gap: 6px</text>
+
+  <!-- Before frame 2: padding 24, gap 18 -->
+  <text x="310" y="282" class="frame-name">Card / B (auto layout)</text>
+  <rect class="frame" x="310" y="296" rx="8" width="190" height="300"/>
+  <!-- padding 24, items 142x54, gap 18 -->
+  <rect class="item-a" x="334" y="320" rx="6" width="142" height="54"/>
+  <rect class="item-b" x="334" y="392" rx="6" width="142" height="54"/>
+  <rect class="item-c" x="334" y="464" rx="6" width="142" height="54"/>
+  <text x="310" y="626" class="meta">padding: 24px</text>
+  <text x="310" y="650" class="meta-dim">gap: 18px</text>
+
+  <!-- Before frame 3: padding 12, gap 4 -->
+  <text x="540" y="282" class="frame-name">Card / C (auto layout)</text>
+  <rect class="frame" x="540" y="296" rx="8" width="170" height="234"/>
+  <!-- padding 12, items 146x54, gap 4 -->
+  <rect class="item-a" x="552" y="308" rx="6" width="146" height="54"/>
+  <rect class="item-b" x="552" y="366" rx="6" width="146" height="54"/>
+  <rect class="item-c" x="552" y="424" rx="6" width="146" height="54"/>
+  <text x="540" y="560" class="meta">padding: 12px</text>
+  <text x="540" y="584" class="meta-dim">gap: 4px</text>
+
+  <text x="100" y="760" class="meta-dim">3 selected auto-layout frames · 3 different spacing systems</text>
+
+  <!-- Arrow / action -->
+  <line class="arrow" x1="770" y1="485" x2="830" y2="485"/>
+  <polygon class="arrow-head" points="830,467 860,485 830,503"/>
+  <rect class="chip" x="748" y="520" rx="14" width="134" height="36"/>
+  <text x="815" y="544" class="chip-text" text-anchor="middle">Apply once</text>
+
+  <!-- After panel -->
+  <rect class="panel" x="850" y="150" rx="18" ry="18" width="690" height="670"/>
+  <text x="890" y="205" class="label-good">After</text>
+  <text x="890" y="236" class="meta-dim">Normalized: padding 16px on all sides · gap 12px</text>
+
+  <!-- After frame 1: padding 16, gap 12 -->
+  <text x="890" y="282" class="frame-name">Card / A (auto layout)</text>
+  <rect class="frame" x="890" y="296" rx="8" width="170" height="226"/>
+  <rect class="item-a" x="906" y="312" rx="6" width="138" height="54"/>
+  <rect class="item-b" x="906" y="378" rx="6" width="138" height="54"/>
+  <rect class="item-c" x="906" y="444" rx="6" width="138" height="54"/>
+  <text x="890" y="552" class="meta">padding: 16px</text>
+  <text x="890" y="576" class="meta-dim">gap: 12px</text>
+
+  <!-- After frame 2: padding 16, gap 12 -->
+  <text x="1100" y="282" class="frame-name">Card / B (auto layout)</text>
+  <rect class="frame" x="1100" y="296" rx="8" width="170" height="226"/>
+  <rect class="item-a" x="1116" y="312" rx="6" width="138" height="54"/>
+  <rect class="item-b" x="1116" y="378" rx="6" width="138" height="54"/>
+  <rect class="item-c" x="1116" y="444" rx="6" width="138" height="54"/>
+  <text x="1100" y="552" class="meta">padding: 16px</text>
+  <text x="1100" y="576" class="meta-dim">gap: 12px</text>
+
+  <!-- After frame 3: padding 16, gap 12 -->
+  <text x="1310" y="282" class="frame-name">Card / C (auto layout)</text>
+  <rect class="frame" x="1310" y="296" rx="8" width="170" height="226"/>
+  <rect class="item-a" x="1326" y="312" rx="6" width="138" height="54"/>
+  <rect class="item-b" x="1326" y="378" rx="6" width="138" height="54"/>
+  <rect class="item-c" x="1326" y="444" rx="6" width="138" height="54"/>
+  <text x="1310" y="552" class="meta">padding: 16px</text>
+  <text x="1310" y="576" class="meta-dim">gap: 12px</text>
+
+  <text x="890" y="760" class="meta-dim">Same 3 frames · one spacing system · non-auto-layout selections reported and untouched</text>
+</svg>

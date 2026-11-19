@@ -1,0 +1,45 @@
+{
+  "decision_id": "ceo-decision-20261119-01",
+  "date": "2026-11-19",
+  "owner": "Figma Plugins Product",
+  "stage_claim": "site-live",
+  "stage_reality": "no live URL",
+  "decision": "Demote from publish-mode to build-mode. The recorded marketing URL returns 404, so no listing, SEO or traffic task can land an external side effect. Reopen the five parked tasks as artifact-producing build tasks with PROOF lines. Route the two genuine human gates to Forge/Ben: (1) redeploy the repaired repo to the Vercel project so the URL answers 200, (2) create the Figma account and read paid-seller eligibility.",
+  "binding_scope": "BUILDABLE - build now, publish later; paid distribution closed to new creators, so ship free as a funnel; human-gated signup stops publishing only, never building.",
+  "evidence": [
+    {
+      "tool": "curl -s -o /dev/null -w '%{http_code}' https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+      "result": "404"
+    },
+    {
+      "tool": "webfetch https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+      "result": "StatusCode non 2xx - 404 GET"
+    },
+    {
+      "tool": "node --test tests/plugin.test.cjs",
+      "result": "tests 12 pass 12 fail 0"
+    },
+    {
+      "tool": "node --test tests/ui-protocol.test.cjs",
+      "result": "tests 7 pass 7 fail 0"
+    },
+    {
+      "tool": "python3 zipfile + hashlib on download/quick-padding-spacing-v1.0.0.zip",
+      "result": "sha256 d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486 matches listing.json; files manifest.json,main.js,index.html,style.css,icon.svg; testzip None"
+    },
+    {
+      "tool": "git status --short",
+      "result": "download/ untracked, index.html and listing files modified and uncommitted - deploy from current git state would not serve the download bundle"
+    }
+  ],
+  "gates_routed": [
+    "Vercel redeploy of repaired repo -> live URL 200",
+    "Figma account creation + paid-seller eligibility check"
+  ],
+  "revenue": {
+    "mrr_target": 700,
+    "earned_this_month": 0,
+    "visitors": 0,
+    "external_side_effects_last_48h": 0
+  }
+}

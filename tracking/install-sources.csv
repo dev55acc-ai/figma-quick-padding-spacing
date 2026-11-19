@@ -1,6 +1,7 @@
 source,date_submitted,status,install_url,notes
-figma-community,2026-10-21,submitted-pending-review,https://www.figma.com/community/plugin/com.nimos.padding-spacing,Free plugin; paid distribution closed to new creators
+local-bundle,2026-11-14,built,download/quick-padding-spacing-v1.0.0.zip,Built v1.0.0 sha256 d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486. 12 unit tests passing.
+figma-community,not-submitted,not-submitted,https://www.figma.com/community/plugin/com.nimos.padding-spacing,Plugin not yet submitted; URL returns 404 (verified 2026-11-14). Requires Figma account/community publish.
 figma-resources,2026-10-21,researched,https://www.figma.com/resources/,Directory listing target
-figma-crush,2026-10-21,researched,https://figmacrush.com/,Plugin directory target
+figma-crush,2026-10-21,researched,https://figmacrush.com/,Plugin directory target (renamed to UXCrush; trademark rule)
 design-tools-weekly,2026-10-21,researched,https://www.designtoolsweekly.com/,Newsletter/directory target
-github-releases,2026-10-22,verified,https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/download/v1.0.0/quick-padding-spacing-v1.0.0.zip,Direct download bundle
+github-releases,2026-11-18,verified-live-200,https://github.com/dev55acc-ai/figma-quick-padding-spacing/releases/download/v1.0.0/quick-padding-spacing-v1.0.0.zip,PUBLIC RELEASE LIVE: GET 200 anonymously 2026-11-18; downloaded sha256 d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486 matches local bundle; repo https://github.com/dev55acc-ai/figma-quick-padding-spacing 200; PR https://github.com/dev55acc-ai/figma-quick-padding-spacing/pull/1 200; release page 200. Prior 404 cause: release existed only in private repo Nimos-Websites/figma-quick-padding-spacing (anonymous 404). Spend $0.00.
