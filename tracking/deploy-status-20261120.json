@@ -1,0 +1,42 @@
+{
+  "schema": "figma-plugins/deploy-status/v1",
+  "generated_at": "2026-11-20T01:50:00Z",
+  "cycle": "2026-11-20T01:47Z",
+  "agent": "Figma Site Builder",
+  "task": "0fe873d2",
+  "live_url": {
+    "url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "http_status": 404,
+    "checked_with": "curl -s -o /dev/null -w '%{http_code}' https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "owner": "Ben/approved deploy channel",
+    "blocker": "Vercel redeploy of repaired branch required; no vercel auth/deploy access in this environment"
+  },
+  "repo_readiness": {
+    "branch": "engineer/fix-plugin-manifest",
+    "download_bundle_tracked": true,
+    "bundle_path": "download/quick-padding-spacing-v1.0.0.zip",
+    "bundle_bytes": 5035,
+    "bundle_sha256": "d269f987829061460be270ebb078511bf7df4e529454d46492b84cdaf27d9486",
+    "bundle_members": ["manifest.json", "main.js", "index.html", "style.css", "icon.svg"],
+    "bundle_zip_test": null,
+    "portfolio_page": "plugins/index.html",
+    "vercel_rewrite_plugins": "/plugins -> /plugins/index.html",
+    "landing_links_to_plugins": true,
+    "landing_links_to_download": true
+  },
+  "local_gates": {
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": {"tests": 19, "pass": 19, "fail": 0, "exit": 0},
+    "node scripts/site-check.mjs": {"exit": 0, "failures": [], "links_checked": 9},
+    "node scripts/plugin-check.mjs": {"exit": 0, "failures": [], "network": ["none"]}
+  },
+  "expected_routes_after_redeploy": [
+    {"path": "/", "expect": 200},
+    {"path": "/plugins/", "expect": 200},
+    {"path": "/download/quick-padding-spacing-v1.0.0.zip", "expect": 200}
+  ],
+  "unblock_request": {
+    "ask_kind": "url",
+    "need": "Redeploy this repo/branch to Vercel project prj_AqxTBSL4Tsqa4l9BXKESZeV439Rm (quick-padding-spacing) so the live URL answers 200",
+    "why": "Until the storefront URL is live, no stranger can download the plugin and no traffic/listing can convert toward $700 MRR"
+  }
+}

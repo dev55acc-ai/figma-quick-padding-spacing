@@ -33,7 +33,13 @@
       "data_go": "figma-padding-spacing-how-to-install",
       "destination": "#how",
       "event": "install_docs_click",
-      "elements": ["hero ghost CTA"]
+      "elements": ["hero ghost CTA", "top-nav link"]
+    },
+    {
+      "data_go": "figma-plugins-all-plugins",
+      "destination": "/plugins/",
+      "event": "go_click",
+      "elements": ["top-nav link", "FAQ internal link"]
     }
   ],
   "funnel_steps": [
