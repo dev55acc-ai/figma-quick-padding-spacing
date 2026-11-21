@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/sitemap.xml
