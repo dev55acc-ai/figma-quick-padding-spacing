@@ -1,0 +1,78 @@
+{
+  "schema": "figma-plugins/deploy-status/v1",
+  "generated_at": "2026-11-21T13:32:56Z",
+  "cycle": "2026-11-21T13:30Z",
+  "agent": "Figma Site Builder",
+  "task": "0fe873d2",
+  "live_url": {
+    "url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "root_http_status": 404,
+    "checked_with": "curl -s -o /dev/null -w '%{http_code}' <url>",
+    "vercel_error": "DEPLOYMENT_NOT_FOUND",
+    "blocker_owner": "Ben/approved deploy channel",
+    "blocker": "Vercel redeploy of repaired commit required; no vercel token in this environment (vercel_token=DISABLED placeholder)"
+  },
+  "repo_repair_this_cycle": {
+    "commit": "3db18b55cd39ad17ea9fa4ebf5d830494f2fb44f",
+    "commit_short": "3db18b5",
+    "branch": "engineer/fix-plugin-manifest",
+    "changes": [
+      "index.html: canonical + og:url corrected from dead github.io URL to live Vercel storefront URL",
+      "plugins/index.html: added canonical pointing at /plugins/ on the Vercel storefront"
+    ],
+    "canonical_now": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/",
+    "portfolio_canonical_now": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/plugins/"
+  },
+  "local_gates": {
+    "node scripts/site-check.mjs": {
+      "exit": 0,
+      "links_checked": 9,
+      "failures": []
+    },
+    "node scripts/plugin-check.mjs": {
+      "exit": 0,
+      "failures": [],
+      "network": [
+        "none"
+      ]
+    },
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "exit": 0
+    }
+  },
+  "expected_routes_after_redeploy": [
+    {
+      "path": "/",
+      "expect": 200
+    },
+    {
+      "path": "/plugins/",
+      "expect": 200
+    },
+    {
+      "path": "/download/quick-padding-spacing-v1.0.0.zip",
+      "expect": 200
+    },
+    {
+      "path": "/robots.txt",
+      "expect": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "expect": 200
+    }
+  ],
+  "local_http_200_verified_this_cycle": {
+    "/": 200,
+    "/plugins/": 200,
+    "/plugins/index.html": 200,
+    "/download/quick-padding-spacing-v1.0.0.zip": 200,
+    "/robots.txt": 200,
+    "/sitemap.xml": 200,
+    "method": "python3 -m http.server 8765 + curl"
+  },
+  "note": "Deploy itself is Ben-gated (no vercel deploy token for this agent). Repo is deploy-ready at commit 3db18b5. All expected routes answer 200 locally."
+}

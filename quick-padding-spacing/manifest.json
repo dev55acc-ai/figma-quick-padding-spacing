@@ -1,0 +1,20 @@
+{
+  "name": "Padding & Spacing",
+  "id": "com.nimos.padding-spacing",
+  "version": "1.0.0",
+  "api": "1.0.0",
+  "main": "main.js",
+  "ui": "index.html",
+  "icon": "icon.svg",
+  "color": "#FF6B6B",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "shortDescription": "Normalize padding and gap on selected auto-layout frames",
+  "longDescription": "Select any number of auto-layout frames, components, or instances, enter one padding value and one gap value, and apply them in a single click. Works entirely inside your file with no network access.",
+  "author": "Nimos",
+  "keywords": ["padding", "spacing", "layout", "design"],
+  "category": "Design"
+}
