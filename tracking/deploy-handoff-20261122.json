@@ -1,0 +1,59 @@
+{
+  "schema": "figma-plugins/deploy-handoff/v1",
+  "generated_at": "2026-11-22T06:09:00Z",
+  "agent": "Figma Site Builder",
+  "task": "0fe873d2",
+  "cycle": "2026-11-22T06:05Z",
+  "before": {
+    "live_url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "http_status": 404,
+    "body": "DEPLOYMENT_NOT_FOUND",
+    "routes_404": ["/", "/index.html", "/plugins/", "/plugins/index.html", "/download/quick-padding-spacing-v1.0.0.zip", "/robots.txt", "/sitemap.xml"],
+    "remote_main_sha": "bd17d44b794c0fd1d676f45e0c7bef491ff449c5",
+    "remote_main_files": ["README.md"],
+    "local_head_sha": "f9e76ee6bef5795ddede5b950eda852a51cc9abb",
+    "common_ancestor_with_main": false,
+    "pr_attempt": "POST /repos/dev55acc-ai/figma-quick-padding-spacing/pulls from engineer/fix-plugin-manifest -> HTTP 422 'branch has no history in common with main'",
+    "stale_pr": "https://github.com/dev55acc-ai/figma-quick-padding-spacing/pull/1 (open since 2026-11-18, branch 41b891d, predates canonical and bundle fixes)"
+  },
+  "after": {
+    "branch": "engineer/deploy-ready-20261122",
+    "commit": "e3e118b",
+    "parent": "bd17d44b794c0fd1d676f45e0c7bef491ff449c5",
+    "pushed_to": "origin/engineer/deploy-ready-20261122",
+    "pull_request": {
+      "number": 2,
+      "state": "open",
+      "api_url": "https://api.github.com/repos/dev55acc-ai/figma-quick-padding-spacing/pulls/2",
+      "html_url": "https://github.com/dev55acc-ai/figma-quick-padding-spacing/pull/2",
+      "node_id": "PR_kwDOVylmU88AAAABRAgalg"
+    },
+    "files_delivered": 34,
+    "key_files": [
+      "index.html",
+      "plugins/index.html",
+      "assets/funnel.js",
+      "download/quick-padding-spacing-v1.0.0.zip",
+      "robots.txt",
+      "sitemap.xml",
+      "vercel.json",
+      "quick-padding-spacing/manifest.json"
+    ],
+    "fix_named": "Deploy handoff: 7 built commits plus the untracked assets/funnel.js were stranded in a git history with no common ancestor with main, so GitHub refused a PR and main held only README.md. Rebased the full deploy-ready tree onto main and opened PR #2."
+  },
+  "gates_this_cycle": {
+    "node scripts/site-check.mjs": { "exit": 0, "links_checked": 10, "failures": [] },
+    "node scripts/plugin-check.mjs": { "exit": 0, "failures": [], "network": ["none"] },
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": { "tests": 19, "pass": 19, "fail": 0 },
+    "live_url_after_handoff": 404,
+    "vercel_preview_check_runs_on_e3e118b": 0
+  },
+  "remaining_gate": {
+    "owner": "Ben / approved deploy channel",
+    "step_1": "Merge https://github.com/dev55acc-ai/figma-quick-padding-spacing/pull/2 into main",
+    "step_2": "Redeploy Vercel project prj_AqxTBSL4Tsqa4l9BXKESZeV439Rm so the recorded URL answers 200",
+    "verify": "curl -s -o /dev/null -w '%{http_code}' https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/ must print 200",
+    "not_done_by_this_agent": "No deploy, no merge to main, no Vercel deployment command was called."
+  },
+  "revenue": { "mrr_target": 700, "earned_this_month": 0, "live_url_2xx": false }
+}

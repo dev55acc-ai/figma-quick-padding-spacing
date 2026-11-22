@@ -1,0 +1,53 @@
+{
+  "schema": "figma-plugins/seo-cycle/v1",
+  "cycle": "2026-11-20",
+  "role": "Figma Growth & SEO",
+  "task": "3db0bbc4",
+  "live_url": {
+    "url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/",
+    "status": 404,
+    "tool": "curl -sS -o /dev/null -w '%{http_code}' -L <url>",
+    "checked_at": "2026-11-20T01:05Z",
+    "indexable": false,
+    "traffic_sent": 0
+  },
+  "go_link_audit": [
+    { "data_go": "figma-padding-spacing-download", "destination": "/download/quick-padding-spacing-v1.0.0.zip", "instances": 3, "local_status": 200, "tracking": "go_click + download_click", "result": "pass" },
+    { "data_go": "figma-padding-spacing-how-to-install", "destination": "#how", "instances": 2, "local_status": "in-page anchor", "tracking": "go_click + install_docs_click", "result": "pass" },
+    { "data_go": "figma-plugins-all-plugins", "destination": "/plugins/", "instances": 2, "local_status": 200, "tracking": "go_click", "result": "pass" }
+  ],
+  "search_improvement": {
+    "type": "section answering a real query + title/meta fixed",
+    "query_source": "websearch 2026-11-20 'Figma auto layout change padding gap multiple frames at once plugin search'; top result 'Allto>>layout | Figma' describes 'No more random instances of 18px item-spacing, or the odd 22px left padding' (3.5k users)",
+    "query": "how do I change padding and gap on multiple auto-layout frames in Figma at once",
+    "before": "No FAQ section, no canonical link, no Open Graph or Twitter card, no JSON-LD, only two tracked links (download + how-to-install).",
+    "after": "Added visible #faq section with three answer pairs matching the query; added SoftwareApplication + FAQPage JSON-LD, canonical, og:* and twitter:* tags; added a tracked internal link to /plugins/ and a tracked FAQ download CTA. data-go inventory went from 2 slugs / 3 links to 3 slugs / 7 links.",
+    "file": "index.html",
+    "merged_to_site_workspace": true,
+    "live_at_url": false,
+    "reason_not_live": "Live URL answers 404; Vercel redeploy is outside this agent's authority."
+  },
+  "gates": {
+    "node scripts/site-check.mjs": { "exit": 0, "links_checked": 9, "forbidden_claims": 7, "failures": [] },
+    "node scripts/plugin-check.mjs": { "exit": 0, "failures": [] },
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": { "tests": 19, "pass": 19, "fail": 0 },
+    "local_static_server": [
+      { "path": "/", "status": 200, "bytes": 16272 },
+      { "path": "/plugins/", "status": 200, "bytes": 9772 },
+      { "path": "/download/quick-padding-spacing-v1.0.0.zip", "status": 200, "bytes": 5035 }
+    ]
+  },
+  "analytics": {
+    "ga4_measurement_id": null,
+    "status": "not_provisioned",
+    "guarded_loader_present": true,
+    "note": "No GA4 property exists; no measurement id invented. Events queue client-side until a real id is configured in tracking/funnel.json and window.NIMOS_FUNNEL."
+  },
+  "submissions": [],
+  "blocker": {
+    "owner": "manager/Ben",
+    "what": "Redeploy the repaired repo to Vercel project prj_AqxTBSL4Tsqa4l9BXKESZeV439Rm so the live URL answers 200.",
+    "unblocks": "indexability, analytics collection, Figma Community + directory submission, traffic"
+  },
+  "revenue": { "mrr_target": 700, "earned_this_month": 0, "external_side_effects": 0 }
+}

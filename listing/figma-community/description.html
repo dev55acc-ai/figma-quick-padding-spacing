@@ -1,0 +1,29 @@
+<article>
+  <p><strong>Padding &amp; Spacing</strong> normalizes selected auto-layout frames to one padding value and one gap in a single click.</p>
+
+  <h2>Before and after, in the canvas</h2>
+  <p><strong>Before:</strong> selected frames carry different spacing — 8px padding and 6px gap on one, 24px and 18px on another, 12px and 4px on a third.</p>
+  <p><strong>After:</strong> every selected auto-layout frame uses the same values you entered (for example, 16px padding on all sides and 12px item spacing). The frames stay where they are; only their auto-layout spacing is normalized.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Applies one padding value to <code>paddingLeft</code>, <code>paddingRight</code>, <code>paddingTop</code>, and <code>paddingBottom</code> on each selected auto-layout frame, component, or instance.</li>
+    <li>Applies one gap value to <code>itemSpacing</code>. For wrap layouts, it also sets <code>counterAxisSpacing</code> to the same value.</li>
+    <li>Lets you leave the gap field blank to change padding only (existing gap is unchanged).</li>
+    <li>Reports skipped nodes instead of guessing — non-auto-layout selections are left untouched and counted with a reason.</li>
+  </ul>
+
+  <h2>How to use</h2>
+  <ol>
+    <li>Select one or more auto-layout frames, components, or instances.</li>
+    <li>Run <strong>Padding &amp; Spacing</strong>, enter a padding value and (optionally) a gap value.</li>
+    <li>Click <strong>Apply</strong>. The plugin updates eligible frames and reports how many were normalized and skipped.</li>
+  </ol>
+
+  <h2>Privacy and scope</h2>
+  <ul>
+    <li>Runs entirely inside your Figma file.</li>
+    <li>No network access (<code>allowedDomains: ["none"]</code>).</li>
+    <li>No AI, no external services, no accounts.</li>
+  </ul>
+</article>

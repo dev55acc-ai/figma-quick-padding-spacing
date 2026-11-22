@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Figma plugins by Nimos — plugin portfolio</title>
+  <meta name="description" content="The free Figma plugins Nimos has actually built and shipped. Normalize padding and gap across every selected auto-layout frame in one click. No account, no network access.">
+  <link rel="canonical" href="https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/plugins/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23FF6B6B'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #1e1e1e;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --card: #ffffff;
+      --accent: #ff6b6b;
+      --accent-dark: #e05b5b;
+      --canvas: #f0f0f0;
+      --good-bg: #e8f5e9;
+      --bad-bg: #fdecec;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      background-color: #fbfaf7;
+      background-image:
+        linear-gradient(rgba(30,30,30,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,30,30,.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header.top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .mark {
+      width: 26px; height: 26px; border-radius: 7px; background: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+    }
+    .mark::after { content: ""; width: 10px; height: 10px; border-radius: 3px; background: #fff; }
+    .top nav a { color: var(--ink); text-decoration: none; font-size: 14px; margin-left: 18px; }
+    .top nav a:hover { color: var(--accent); }
+    .hero { padding: 56px 0 32px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .sub { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0; }
+    section { padding: 32px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .lead { color: var(--muted); margin: 0 0 24px; max-width: 640px; }
+    .plugin {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; box-shadow: 0 6px 24px rgba(30,30,30,.04);
+    }
+    .plugin-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .plugin-head h3 { margin: 0 0 4px; font-size: 20px; }
+    .plugin-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pill {
+      font-family: var(--mono); font-size: 12px; color: #22682b;
+      background: var(--good-bg); border-radius: 999px; padding: 5px 10px;
+    }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .ba-grid { grid-template-columns: 1fr; } }
+    .ba-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .ba-card h4 {
+      margin: 0; padding: 10px 14px; font-size: 12px; letter-spacing: 0.04em;
+      text-transform: uppercase; border-bottom: 1px solid var(--line);
+    }
+    .ba-card.before h4 { background: var(--bad-bg); color: #9b2c2c; }
+    .ba-card.after h4 { background: var(--good-bg); color: #22682b; }
+    .canvas {
+      min-height: 118px; padding: 18px; background: var(--canvas);
+      display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;
+      background-image: radial-gradient(rgba(30,30,30,.10) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .frame {
+      background: #fff; border: 1px solid #9747ff; border-radius: 3px;
+      display: flex; flex-direction: column; gap: var(--gap); padding: var(--pad);
+      animation: padding-snap 420ms ease-out both;
+    }
+    .after .frame:nth-child(2) { animation-delay: 90ms; }
+    .after .frame:nth-child(3) { animation-delay: 180ms; }
+    @keyframes padding-snap {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bar { width: 40px; height: 10px; border-radius: 2px; background: #c9c9c9; }
+    .bar.short { width: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+    .btn.ghost:hover { border-color: var(--ink); background: #fff; }
+    .meta { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+    code { font-family: var(--mono); background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    footer a { color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) {
+      .frame { animation: none; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark"></div>
+      <span>Figma Plugins by Nimos</span>
+    </div>
+    <nav>
+      <a data-go="figma-plugins-landing" data-go-event="go_click" href="../">Plugin page</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Free Figma plugins, built for a real minute saved.</h1>
+      <p class="sub">Everything here is shipped and usable today. The plugin working on a canvas is the screenshot — no mockups, no placeholders.</p>
+    </section>
+
+    <section class="wrap">
+      <h2>Shipped plugins</h2>
+      <p class="lead">One plugin, one deterministic job.</p>
+      <article class="plugin">
+        <div class="plugin-head">
+          <div>
+            <h3>Padding &amp; Spacing</h3>
+            <p>Select auto-layout frames, type one padding and one gap, normalize them all in place.</p>
+          </div>
+          <span class="pill">FREE · v1.0.0 · INSTALL FROM MANIFEST</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-card before">
+            <h4>Before — mixed 4/12/24 px</h4>
+            <div class="canvas">
+              <div class="frame" style="--pad:4px; --gap:14px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+              <div class="frame" style="--pad:12px; --gap:8px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+              <div class="frame" style="--pad:24px; --gap:22px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ba-card after">
+            <h4>After — padding 16, gap 10</h4>
+            <div class="canvas">
+              <div class="frame" style="--pad:16px; --gap:10px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+              <div class="frame" style="--pad:16px; --gap:10px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+              <div class="frame" style="--pad:16px; --gap:10px;">
+                <div class="bar"></div><div class="bar short"></div><div class="bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn" data-go="figma-padding-spacing-download" data-go-event="download_click" href="../download/quick-padding-spacing-v1.0.0.zip">Download plugin (.zip)</a>
+          <a class="btn ghost" data-go="figma-padding-spacing-how-to-install" data-go-event="install_docs_click" href="../#how">How to install</a>
+        </div>
+        <p class="meta">Runs inside your file · <code>manifest.json</code> install · no account · no network access. Figma's paid plugin distribution is closed to new creators, so this build is free.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Figma Plugins by Nimos · <a data-go="figma-plugins-landing" data-go-event="go_click" href="../">Back to the plugin page</a></p>
+  </footer>
+
+  <script>
+    window.NIMOS_FUNNEL = {
+      ga4_measurement_id: null,
+      analytics_endpoint: null,
+      events: {
+        landing_view: 'landing_view',
+        portfolio_view: 'portfolio_view',
+        go_click: 'go_click',
+        download_click: 'download_click',
+        install_docs_click: 'install_docs_click'
+      }
+    };
+  </script>
+  <script defer src="../assets/funnel.js"></script>
+</body>
+</html>
