@@ -47,6 +47,14 @@
           },
           {
             "@type": "Question",
+            "name": "Can I change Figma padding without changing the gap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enter a padding value and leave the gap field blank. Padding & Spacing writes only the four padding properties when gap is blank, so each frame keeps its existing item spacing and wrap spacing."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What frames does it change?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -258,6 +266,10 @@
           <p>No. It runs inside your file with no network access. Unzip the download, then import <code>manifest.json</code> from Figma menu Plugins &gt; Development &gt; Import plugin from manifest.</p>
         </details>
         <details>
+          <summary>Can I change Figma padding without changing the gap?</summary>
+          <p>Yes. Enter a padding value and leave the gap field blank. The plugin writes only the four padding properties, so each selected frame keeps its own <code>itemSpacing</code> and wrap spacing. <a data-go="figma-padding-spacing-download" data-go-event="download_click" href="download/quick-padding-spacing-v1.0.0.zip">Download the plugin</a> to try it.</p>
+        </details>
+        <details>
           <summary>What frames does it change?</summary>
           <p>Only the auto-layout frames you have selected. Locked nodes are skipped and blank values leave that property untouched. See the <a data-go="figma-plugins-all-plugins" data-go-event="go_click" href="plugins/">full plugin list</a>.</p>
         </details>
@@ -270,54 +282,18 @@
   </footer>
 
   <script>
-    (function () {
-      var CFG = window.NIMOS_FUNNEL || {
-        ga4_measurement_id: null,
-        events: {
-          landing_view: 'landing_view',
-          go_click: 'go_click',
-          download_click: 'download_click',
-          install_docs_click: 'install_docs_click'
-        }
-      };
-
-      window.nimosEventQueue = window.nimosEventQueue || [];
-
-      window.nimosTrack = function (name, params) {
-        var payload = { event: name, ts: Date.now(), page: window.location.pathname };
-        var extras = params || {};
-        for (var k in extras) { if (Object.prototype.hasOwnProperty.call(extras, k)) { payload[k] = extras[k]; } }
-        window.nimosEventQueue.push(payload);
-        if (window.gtag && CFG.ga4_measurement_id) { window.gtag('event', name, extras); }
-        return payload;
-      };
-
-      function loadGA(id) {
-        if (!id || !/^G-[A-Z0-9]+$/.test(id)) { return; }
-        if (window.gtag) { return; }
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', id);
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-        document.head.appendChild(s);
+    window.NIMOS_FUNNEL = {
+      ga4_measurement_id: null,
+      analytics_endpoint: null,
+      events: {
+        landing_view: 'landing_view',
+        portfolio_view: 'portfolio_view',
+        go_click: 'go_click',
+        download_click: 'download_click',
+        install_docs_click: 'install_docs_click'
       }
-      loadGA(CFG.ga4_measurement_id);
-
-      document.addEventListener('click', function (e) {
-        var el = (e.target && e.target.closest) ? e.target.closest('[data-go]') : null;
-        if (!el) { return; }
-        var slug = el.getAttribute('data-go') || '';
-        var dest = el.getAttribute('href') || '';
-        window.nimosTrack('go_click', { go_slug: slug, destination: dest });
-        var specific = el.getAttribute('data-go-event');
-        if (specific) { window.nimosTrack(specific, { go_slug: slug, destination: dest }); }
-      });
-
-      window.nimosTrack('landing_view', {});
-    })();
+    };
   </script>
+  <script defer src="assets/funnel.js"></script>
 </body>
 </html>

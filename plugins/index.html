@@ -118,7 +118,7 @@
       <span>Figma Plugins by Nimos</span>
     </div>
     <nav>
-      <a href="../">Plugin page</a>
+      <a data-go="figma-plugins-landing" data-go-event="go_click" href="../">Plugin page</a>
     </nav>
   </header>
 
@@ -179,30 +179,22 @@
   </main>
 
   <footer class="wrap">
-    <p>Figma Plugins by Nimos · <a href="../">Back to the plugin page</a></p>
+    <p>Figma Plugins by Nimos · <a data-go="figma-plugins-landing" data-go-event="go_click" href="../">Back to the plugin page</a></p>
   </footer>
 
   <script>
-    (function () {
-      window.nimosEventQueue = window.nimosEventQueue || [];
-      window.nimosTrack = function (name, params) {
-        var payload = { event: name, ts: Date.now(), page: window.location.pathname };
-        var extras = params || {};
-        for (var k in extras) { if (Object.prototype.hasOwnProperty.call(extras, k)) { payload[k] = extras[k]; } }
-        window.nimosEventQueue.push(payload);
-        return payload;
-      };
-      document.addEventListener('click', function (e) {
-        var el = (e.target && e.target.closest) ? e.target.closest('[data-go]') : null;
-        if (!el) { return; }
-        var slug = el.getAttribute('data-go') || '';
-        var dest = el.getAttribute('href') || '';
-        window.nimosTrack('go_click', { go_slug: slug, destination: dest });
-        var specific = el.getAttribute('data-go-event');
-        if (specific) { window.nimosTrack(specific, { go_slug: slug, destination: dest }); }
-      });
-      window.nimosTrack('landing_view', {});
-    })();
+    window.NIMOS_FUNNEL = {
+      ga4_measurement_id: null,
+      analytics_endpoint: null,
+      events: {
+        landing_view: 'landing_view',
+        portfolio_view: 'portfolio_view',
+        go_click: 'go_click',
+        download_click: 'download_click',
+        install_docs_click: 'install_docs_click'
+      }
+    };
   </script>
+  <script defer src="../assets/funnel.js"></script>
 </body>
 </html>

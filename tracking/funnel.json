@@ -4,20 +4,33 @@
   "plugin_id": "com.nimos.padding-spacing",
   "created": "2026-11-19",
   "landing_page": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
-  "landing_page_status": "HTTP 404 on 2026-11-19 (curl -o /dev/null -w '%{http_code}'). Artifacts are built ahead of redeploy; do not send traffic until the URL answers 200.",
+  "landing_page_status": "HTTP 404 on 2026-11-19 and again 2026-11-22 (curl -o /dev/null -w '%{http_code}' on /, /index.html, /plugins/, /sitemap.xml). Artifacts are built ahead of redeploy; do not send traffic until the URL answers 200.",
+  "download_surface_status": "GitHub release https://github.com/dev55acc-ai/figma-quick-padding-spacing and its v1.0.0 zip both returned HTTP 200 on 2026-11-18 but HTTP 404 on 2026-11-22 (curl web + api.github.com). No public 200 download URL currently exists. No push credential (git ls-remote origin: could not read Username) and no Vercel token (API 403); deploy is outside granted powers.",
+  "last_reverified": "2026-11-22",
+  "analytics_module": {
+    "path": "assets/funnel.js",
+    "loaded_by": ["index.html", "plugins/index.html"],
+    "config_key": "window.NIMOS_FUNNEL",
+    "ga4_measurement_id": null,
+    "analytics_endpoint": null,
+    "utm_params": ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"],
+    "queue_cap": 100
+  },
   "ga4": {
     "measurement_id": null,
     "status": "not_provisioned",
-    "note": "No GA4 property exists. measurement_id is intentionally null — no fabricated ID and no live analytics are claimed. The guarded loader in index.html activates only when a real G-XXXXXXXXXX ID is set here and in the page config."
+    "note": "No GA4 property exists. measurement_id is intentionally null — no fabricated ID and no live analytics are claimed. The guarded loader in assets/funnel.js activates only when a real G-XXXXXXXXXX ID is set here and in the page config."
   },
   "events": {
     "landing_view": "Fired once on landing page load. Params: page.",
     "go_click": "Fired on click of any element carrying a data-go attribute. Params: go_slug, destination.",
     "download_click": "Plugin download intent on the hero CTA and footer link. Params: go_slug, destination.",
-    "install_docs_click": "Click of the 'How to install' CTA. Params: go_slug, destination."
+    "install_docs_click": "Click of the 'How to install' CTA. Params: go_slug, destination.",
+    "portfolio_view": "Fired once on /plugins/ load. Params: page."
   },
   "events_list": [
     "landing_view",
+    "portfolio_view",
     "go_click",
     "download_click",
     "install_docs_click"
@@ -40,6 +53,12 @@
       "destination": "/plugins/",
       "event": "go_click",
       "elements": ["top-nav link", "FAQ internal link"]
+    },
+    {
+      "data_go": "figma-plugins-landing",
+      "destination": "/",
+      "event": "go_click",
+      "elements": ["portfolio top-nav link", "portfolio footer link"]
     }
   ],
   "funnel_steps": [

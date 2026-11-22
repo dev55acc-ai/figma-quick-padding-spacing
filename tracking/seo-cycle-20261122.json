@@ -1,0 +1,78 @@
+{
+  "schema": "figma-plugins/seo-cycle/v1",
+  "cycle": "2026-11-22",
+  "role": "Figma Growth & SEO",
+  "task": "3db0bbc4",
+  "checked_at": "2026-11-22T02:19:21Z",
+  "live_url": "https://quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app/",
+  "live_status": {
+    "/": 404,
+    "/plugins/": 404,
+    "/download/quick-padding-spacing-v1.0.0.zip": 404,
+    "/robots.txt": 404,
+    "/sitemap.xml": 404,
+    "/assets/funnel.js": 404,
+    "method": "curl -sS -o /dev/null -w '%{http_code}' <url>; webfetch root returned non-2xx 404"
+  },
+  "index_status": {
+    "websearch": "site:quick-padding-spacing-benlafreniere6-3913s-projects.vercel.app",
+    "search_id": "search_77979a2455906396494c4eddef295301",
+    "result_count": 0,
+    "live_robots_txt": 404,
+    "live_sitemap_xml": 404,
+    "indexable": false,
+    "traffic_sent": 0
+  },
+  "go_link_inventory": {
+    "tracked_instances_total": 12,
+    "slugs_total": 4,
+    "audited_this_cycle": 10,
+    "method": "grep data-go + local python3 -m http.server 8765 + curl status on each destination"
+  },
+  "go_link_audit": [
+    { "page": "/", "slug": "figma-plugins-all-plugins", "event": "go_click", "href": "plugins/", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/", "slug": "figma-padding-spacing-how-to-install", "event": "install_docs_click", "href": "#how", "local_status": "in-page anchor", "live_status": "in-page anchor", "result": "destination correct, tracking present" },
+    { "page": "/", "slug": "figma-padding-spacing-download", "event": "download_click", "href": "download/quick-padding-spacing-v1.0.0.zip", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/", "slug": "figma-padding-spacing-how-to-install", "event": "install_docs_click", "href": "#how", "local_status": "in-page anchor", "live_status": "in-page anchor", "result": "destination correct, tracking present" },
+    { "page": "/", "slug": "figma-padding-spacing-download", "event": "download_click", "href": "download/quick-padding-spacing-v1.0.0.zip", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/", "slug": "figma-padding-spacing-download", "event": "download_click", "href": "download/quick-padding-spacing-v1.0.0.zip", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/", "slug": "figma-plugins-all-plugins", "event": "go_click", "href": "plugins/", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/", "slug": "figma-padding-spacing-download", "event": "download_click", "href": "download/quick-padding-spacing-v1.0.0.zip", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" },
+    { "page": "/plugins/", "slug": "figma-plugins-landing", "event": "go_click", "href": "../", "local_status": 200, "live_status": 404, "result": "new link added this cycle; destination correct, tracking present, live blocked by 404" },
+    { "page": "/plugins/", "slug": "figma-padding-spacing-download", "event": "download_click", "href": "../download/quick-padding-spacing-v1.0.0.zip", "local_status": 200, "live_status": 404, "result": "destination correct, tracking present, live blocked by 404" }
+  ],
+  "search_improvement": {
+    "type": "one FAQ answer added to the page and to FAQPage JSON-LD; analytics unified across both pages",
+    "query_source": "websearch 2026-11-22 figma plugin change padding auto layout multiple frames at once keep gap unchanged; Figma help center result confirms padding and gap are separate properties and 'There isn't currently a way to add auto layout in bulk'",
+    "query": "can I change Figma padding without changing the gap",
+    "before": "Three FAQ answers; no answer for keeping gap unchanged; landing page had an inline-only tracker and the portfolio page had a second, different tracker with no GA config.",
+    "after": "Fourth visible FAQ answer plus matching FAQPage JSON-LD entry; both pages now load one shared assets/funnel.js with the same config and UTM attribution. Tracked link instances went from 10 to 12.",
+    "files": ["index.html", "plugins/index.html", "assets/funnel.js"],
+    "merged_to_site_workspace": true,
+    "live_at_url": false,
+    "reason_not_live": "Live URL returns 404; Vercel redeploy is the manager/Ben gate."
+  },
+  "analytics": {
+    "module": "assets/funnel.js",
+    "served_locally": 200,
+    "ga4_measurement_id": null,
+    "analytics_endpoint": null,
+    "status": "code in place, no live collection until a real measurement id or endpoint is provisioned and the site is redeployed",
+    "events": ["landing_view", "portfolio_view", "go_click", "download_click", "install_docs_click"],
+    "fabricated_ids": 0
+  },
+  "gates": {
+    "node --check assets/funnel.js": { "exit": 0 },
+    "node scripts/site-check.mjs": { "exit": 0, "links_checked": 10, "failures": [] },
+    "node scripts/plugin-check.mjs": { "exit": 0, "failures": [] },
+    "node --test tests/plugin.test.cjs tests/ui-protocol.test.cjs": { "tests": 19, "pass": 19, "fail": 0 },
+    "local_http": { "/": 200, "/plugins/": 200, "/assets/funnel.js": 200, "/download/quick-padding-spacing-v1.0.0.zip": 200, "/robots.txt": 200, "/sitemap.xml": 200 }
+  },
+  "submissions": [],
+  "blocker": {
+    "owner": "manager/Ben",
+    "what": "Redeploy repaired repo to Vercel project prj_AqxTBSL4Tsqa4l9BXKESZeV439Rm so the URL answers 200.",
+    "unblocks": "indexability, live analytics collection, Figma Community/directory submission, traffic"
+  },
+  "revenue": { "mrr_target": 700, "earned_this_month": 0, "external_side_effects": 0 }
+}
